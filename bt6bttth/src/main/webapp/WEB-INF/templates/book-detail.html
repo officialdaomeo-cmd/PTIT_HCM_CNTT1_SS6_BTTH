@@ -5,10 +5,10 @@
     <title th:text="${title}"></title>
 </head>
 <body>
-<div th:replace="~{fragments/header}"></div>
 
 <h2 th:text="${title}"></h2>
 
+<!-- Bảng chi tiết sách -->
 <table border="1">
     <thead>
     <tr>
@@ -29,8 +29,8 @@
 </table>
 
 <br>
+<!-- Liên kết quay lại danh sách sách -->
 <a href="/books">Quay lại danh sách sách</a>
 
-<div th:replace="~{fragments/footer}"></div>
 </body>
 </html>

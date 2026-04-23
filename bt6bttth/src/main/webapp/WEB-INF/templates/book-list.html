@@ -11,9 +11,9 @@
     </style>
 </head>
 <body>
-<div th:replace="~{fragments/header}"></div> <!-- Include header -->
 
-<h2 th:text="${title}"></h2>  <!-- Tiêu đề trang -->
+<h2 th:text="${title}"></h2>
+
 <table>
     <thead>
     <tr>
@@ -24,9 +24,11 @@
     </tr>
     </thead>
     <tbody>
+    <!-- Lặp qua danh sách sách và hiển thị thông tin -->
     <tr th:each="b : ${listBooks}" th:class="${b.price >= 300000} ? 'highlight' : ''">
         <td th:text="${b.id}"></td>
         <td>
+            <!-- Thêm th:href để liên kết đến chi tiết sách -->
             <a th:href="@{/books/{id}(id=${b.id})}" th:text="${b.bookName}"></a>
         </td>
         <td th:text="${b.author}"></td>
@@ -35,6 +37,5 @@
     </tbody>
 </table>
 
-<div th:replace="~{fragments/footer}"></div> <!-- Include footer -->
 </body>
 </html>
