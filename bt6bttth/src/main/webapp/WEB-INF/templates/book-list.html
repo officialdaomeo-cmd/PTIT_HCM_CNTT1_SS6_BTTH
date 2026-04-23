@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${title}"></title>
+    <style>
+        .highlight {
+            background-color: yellow;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<div th:replace="~{fragments/header}"></div> <!-- Include header -->
+
+<h2 th:text="${title}"></h2>  <!-- Tiêu đề trang -->
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Tên Sách</th>
+        <th>Tác Giả</th>
+        <th>Giá</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="b : ${listBooks}" th:class="${b.price >= 300000} ? 'highlight' : ''">
+        <td th:text="${b.id}"></td>
+        <td>
+            <a th:href="@{/books/{id}(id=${b.id})}" th:text="${b.bookName}"></a>
+        </td>
+        <td th:text="${b.author}"></td>
+        <td th:text="${b.price}"></td>
+    </tr>
+    </tbody>
+</table>
+
+<div th:replace="~{fragments/footer}"></div> <!-- Include footer -->
+</body>
+</html>
